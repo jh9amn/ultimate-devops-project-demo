@@ -80,7 +80,7 @@ jobs:
     updatek8s:
         runs-on: ubuntu-latest
 
-        needs: docker
+        needs: [build,docker]
 
         steps:
         - name: checkout code
@@ -94,7 +94,7 @@ jobs:
         
         - name: Commit and push changes
           run: |
-            git config --global user.email "aman@gmail.com"
+            git config --global user.email "amankumar9631400@gmail.com"
             git config --global user.name "Aman Kumar"
             git add kubernetes/productcatalog/deploy.yaml
             git commit -m "[CI]: Update product catalog image tag"
